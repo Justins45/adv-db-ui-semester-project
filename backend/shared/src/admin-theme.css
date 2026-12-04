@@ -1,0 +1,24 @@
+.theme-admin {
+  --colour-action-primary: #334155;
+  --colour-action-hover: #1e293b;
+  --colour-on-action: #ffffff;
+  --colour-text-primary: #111827;
+  --colour-text-muted: #475569;
+  --colour-text-success: #166534;
+  --colour-surface-page: #ffffff;
+  --colour-surface-background: #f1f5f9;
+  --colour-surface-hover: #e2e8f0;
+  --colour-surface-selected: #dbeafe;
+  --colour-surface-disabled: #cbd5e1;
+  --colour-accent: #475569;
+  --colour-accent-surface: #e2e8f0;
+  --colour-border-default: #64748b;
+  --colour-border-subtle: #cbd5e1;
+  --colour-focus-ring: #0f172a;
+  --colour-status-error: #b91c1c;
+  --colour-bg-error: #fee2e2;
+  --colour-status-success: #166534;
+  --colour-status-warning: #92400e;
+  --colour-bg-warning: #fef3c7;
+  --colour-status-info: #1d4ed8;
+}

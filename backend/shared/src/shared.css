@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 16px;
+  color: var(--colour-text-primary);
+  background: var(--colour-surface-background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --size-1: 0.25rem;
+  --size-2: 0.5rem;
+  --size-4: 1rem;
+  --size-6: 1.5rem;
+  --size-8: 2rem;
+  --radius-control: 0.5rem;
+  --radius-seat: 0.25rem;
+  --shadow-card: 0 0.25rem 1rem rgb(17 24 39 / 4%);
+  --control-height: 3rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 20rem; min-height: 100vh; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: var(--colour-action-primary); }
+:focus-visible { outline: 2px solid var(--colour-focus-ring); outline-offset: 2px; }
+.theme-patron {
+  --colour-action-primary: #3C096C; --colour-action-hover: #240046; --colour-on-action: #FFFFFF;
+  --colour-text-primary: #111827; --colour-text-muted: #6B7280; --colour-text-success: #15803D;
+  --colour-surface-page: #FFFFFF; --colour-surface-background: #F9FAFB; --colour-surface-hover: #E5E7EB;
+  --colour-surface-selected: #EFE6F7; --colour-surface-disabled: #D1D5DB;
+  --colour-accent: #A63446; --colour-accent-surface: #F5E1E5;
+  --colour-border-default: #6B7280; --colour-border-subtle: #E5E7EB; --colour-focus-ring: #10002B;
+  --colour-status-error: #DC2626; --colour-bg-error: #FECACA; --colour-status-success: #15803D;
+  --colour-status-warning: #B45309; --colour-bg-warning: #FEF3C7; --colour-status-info: #3C096C;
+}

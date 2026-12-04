@@ -35,10 +35,9 @@ dotnet user-secrets set "Jwt:SigningKey" "<random signing key>"
 dotnet user-secrets set "Jwt:Issuer" "TheaterApi"
 dotnet user-secrets set "Jwt:Audience" "TheaterApi"
 dotnet user-secrets set "Firestore:ProjectId" "<Firestore project ID>"
-dotnet user-secrets set "Cors:AllowedOrigins:0" "<approved browser origin>"
 ```
 
-Set `GOOGLE_APPLICATION_CREDENTIALS` in the shell to the credential file path. Never copy that file into the repository or container image. CORS has no wildcard or implicit default origin; provide the allowed origins for the deployment.
+Set `GOOGLE_APPLICATION_CREDENTIALS` in the shell to the credential file path. Never copy that file into the repository or container image. The API allows the two exact local Vite origins (`http://localhost:5173` and `http://localhost:5174`) in every environment. All other browser origins must be configured explicitly; CORS has no wildcard.
 
 ## Build, migrate, and seed
 
@@ -70,7 +69,7 @@ Seed inputs must be present at the paths expected by `SeedService` and `Firestor
 dotnet run
 ```
 
-In Development, Swagger UI is available at `https://localhost:5045/swagger` when using the checked-in launch profile. The API routes use the `/api` prefix.
+The checked-in `http` launch profile listens at `http://localhost:5045`; Swagger UI is available at `http://localhost:5045/swagger`. The `https` profile listens at `https://localhost:7218` and `http://localhost:5045`; use `https://localhost:7218/swagger` for HTTPS. The API routes use the `/api` prefix. The frontend defaults to the HTTP profile; set `VITE_API_BASE_URL=https://localhost:7218/api` when using the HTTPS profile.
 
 For Firestore-dependent tests, start the Firestore emulator and set `FIRESTORE_EMULATOR_HOST`. Postgres integration tests start a pgvector Testcontainer and require Docker. Tests must never point at a production Neon database or Firestore project.
 
