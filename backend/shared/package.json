@@ -1,0 +1,20 @@
+{
+  "name": "@theatre/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./api": "./src/api.ts",
+    "./auth": "./src/auth.ts",
+    "./admin-theme.css": "./src/admin-theme.css",
+    "./styles.css": "./src/shared.css",
+    "./types": "./src/types.ts"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "pinia": "^4.0.3"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.42"
+  }
+}

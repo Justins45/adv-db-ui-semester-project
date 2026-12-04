@@ -35,6 +35,10 @@ builder.Services.AddFirestoreLogs();
 
 builder.Services.AddControllers();
 var corsOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+corsOrigins = corsOrigins
+    .Concat(["http://localhost:5173", "http://localhost:5174"])
+    .Distinct(StringComparer.OrdinalIgnoreCase)
+    .ToArray();
 builder.Services.AddCors(options => options.AddPolicy("ConfiguredOrigins", policy =>
     policy.WithOrigins(corsOrigins).AllowAnyHeader().AllowAnyMethod()));
 builder.Services.AddSingleton(Channel.CreateUnbounded<LogWorkItem>(new UnboundedChannelOptions { SingleReader = true, SingleWriter = false }));
