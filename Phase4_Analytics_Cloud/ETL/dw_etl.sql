@@ -4,21 +4,6 @@
 --   1. Run dw_schema.sql once (creates empty dw tables + log tables).
 --   2. Run this file to create the procedure dw.run_etl().
 --   3. CALL dw.run_etl();   -- as many times as you like
---
--- Design
---   * Full refresh: empties every dw table, then reloads from the source.
---     Same source data in -> same rows out, so re-running is safe.
---   * Dimension inserts use ORDER BY the source id, so surrogate keys are
---     assigned in the same order every run (TRUNCATE ... RESTART IDENTITY).
---   * The whole procedure is one transaction: any error rolls everything back
---     and leaves the previous load untouched.
---   * Every step writes source -> loaded row counts to dw.etl_row_count.
---     A CHECK constraint makes steps that do not reconcile fail the run.
---
--- Assumptions (same as theater_dw.sql)
---   * A ticket is "sold" only when its order has a payment row.
---   * Order-level promo codes are allocated across the order's tickets.
---   * Dates are bucketed in America/Edmonton local time.
 -- =============================================================================
 
 CREATE OR REPLACE PROCEDURE dw.run_etl()
